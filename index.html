@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gruha Nirman Projects, Plotted Communities, Visakhapatnam</title>
-<meta name="description" content="VMRDA-approved, RERA-registered plotted layouts across Visakhapatnam and Vizianagaram. From ₹12,500 a square yard.">
+<title>Velvet &amp; Mane Studio, Siripuram, Visakhapatnam</title>
+<meta name="description" content="Velvet & Mane Studio, a unisex salon in Siripuram, Visakhapatnam. Cuts, colour, spa and bridal. Book on WhatsApp.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,8 +12,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <style>
   :root{
-    --ink:#0c0e13; --bone:#ece7dd; --gold:#c8a45c; --gold-dim:rgba(200,164,92,.55);
-    --glass:rgba(14,16,22,.58); --line:rgba(236,231,221,.16);
+    --ink:#101013; --bone:#efe9e0; --gold:#c9a25e; --gold-dim:rgba(201,162,94,.55);
+    --glass:rgba(16,16,19,.58); --line:rgba(239,233,224,.16);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -24,842 +24,245 @@
 
   #nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;width:min(1160px,94vw);
     display:flex;align-items:center;justify-content:space-between;gap:16px;
-    background:rgba(12,14,19,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(16,16,19,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line);border-radius:999px;padding:10px 18px;opacity:0}
-  #nav .links{display:flex;gap:22px}
-  #nav .links a{color:var(--bone);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .25s}
-  #nav .links a:hover{opacity:1;color:var(--gold)}
-  #nav .wordmark{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+  #nav .wordmark{font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
   #nav .wordmark span{color:var(--gold)}
-  #nav .right{display:flex;align-items:center;gap:10px}
-  .btn-visit{border:1px solid var(--gold-dim);border-radius:999px;padding:8px 18px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);text-decoration:none;transition:.3s;white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit}
-  .btn-visit:hover{background:var(--gold);color:var(--ink)}
-  #burger{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-  #burger i{display:block;width:14px;height:1px;background:var(--bone);transition:.3s}
-  #burger.open i:nth-child(1){transform:translateY(2.5px) rotate(45deg)}
-  #burger.open i:nth-child(2){transform:translateY(-2.5px) rotate(-45deg)}
+  #nav a.book{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);
+    text-decoration:none;border-radius:999px;padding:8px 16px;transition:.3s}
+  #nav a.book:hover{background:var(--bone)}
 
-  #menu{position:fixed;inset:0;z-index:85;background:rgba(10,11,16,.96);backdrop-filter:blur(10px);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-    opacity:0;pointer-events:none;transition:opacity .35s}
-  #menu.open{opacity:1;pointer-events:auto}
-  #menu a{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--bone);text-decoration:none;letter-spacing:.06em}
-  #menu a:hover{color:var(--gold)}
+  section{position:relative}
+  .stage{height:420vh}
+  .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  canvas.frame{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,10,12,.55) 100%);pointer-events:none}
 
-  #dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:14px}
-  #dots a{width:6px;height:6px;border-radius:50%;background:rgba(236,231,221,.28);display:block;transition:.3s}
-  #dots a.on{background:var(--gold);box-shadow:0 0 0 4px rgba(200,164,92,.18)}
-  #dots a:hover{background:var(--gold)}
+  #heroContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:0 20px}
+  #heroContent .mark{width:78px;height:78px;opacity:.95}
+  #heroContent h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,7vw,84px);letter-spacing:.08em;text-transform:uppercase;line-height:1.05}
+  #heroContent h1 em{font-style:italic;color:var(--gold)}
+  #heroContent p{max-width:520px;font-size:14px;letter-spacing:.06em;opacity:.85;line-height:1.7}
+  .heroHint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 
-  #credit{position:fixed;left:18px;bottom:16px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-    background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;opacity:.85;max-width:78vw}
+  #word{display:flex;align-items:center;justify-content:center;min-height:70vh;text-align:center;padding:12vh 22px}
+  #word .wordeyebrow{margin-bottom:18px;color:var(--gold)}
+  #word h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,5.4vw,62px);line-height:1.2;max-width:900px}
+  #word h2 em{font-style:italic;color:var(--gold)}
 
-  #hero{height:320vh;position:relative}
-  #heroSticky{position:sticky;top:0;height:100vh;overflow:hidden}
-  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #heroSticky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(8,9,13,.55) 100%)}
-  #heroContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 20px}
-  #heroContent h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,72px);letter-spacing:.3em;text-transform:uppercase;margin:18px 0 6px;text-shadow:0 2px 40px rgba(0,0,0,.6)}
-  #heroContent .sub{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.6vw,19px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
-  #heroContent .tag{margin-top:26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:.06em;opacity:.85;font-weight:300}
-  #heroHint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
-  #heroHint::after{content:'';width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
-  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .panel{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 6vw;gap:34px}
+  .panel .eyebrow{color:var(--gold)}
+  .panel h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(30px,4.6vw,54px);letter-spacing:.02em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:rgba(239,233,224,.03);display:flex;flex-direction:column;gap:14px;transition:.3s}
+  .card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+  .card svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .card h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;letter-spacing:.02em}
+  .card p{font-size:12.5px;line-height:1.7;opacity:.75}
 
-  .stage{position:relative;overflow:visible}
-  #layouts{height:360vh}
-  #plots{height:320vh}
-  #location{height:260vh}
-  #amenities{height:230vh}
-  #visit{height:200vh}
-  #word{height:180vh;background:#0b0f18}
-  #word .wordwrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:18px}
-  .bigword{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(38vw,54vh);line-height:.9;letter-spacing:.01em;text-transform:uppercase;
-    background:url(frames/hero2/f030.jpg) center 40%/120% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
-  .wordeyebrow{color:var(--gold);letter-spacing:.4em}
-  .wordsub{opacity:.55;letter-spacing:.3em}
-  #stats{height:170vh;background:#0b0f18}
-  .statswrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 20px}
-  .statgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,72px);margin-top:46px}
-  .stat{min-width:150px}
-  .statn{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,7vw,88px);line-height:1;color:var(--bone)}
-  .statl{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;max-width:200px}
-  .stickywrap{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px}
-  .stage canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s linear}
-  .stage .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.72) 0%,rgba(8,9,13,.25) 45%,rgba(8,9,13,.05) 75%)}
+  .rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
+  .row .name{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,30px);font-weight:400}
+  .row .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;text-align:right}
 
-  .panel{position:absolute;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);z-index:5;width:min(360px,86vw);perspective:600px;
-    background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px}
-  .panel .kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-  .panel h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.05;margin-bottom:6px}
-  .panel .sub2{font-size:12.5px;opacity:.8;font-weight:300;margin-bottom:18px;line-height:1.5}
-  .panel .stat{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:2px}
-  .panel .stat small{font-size:12px;font-family:'Space Grotesk';letter-spacing:.1em;opacity:.7}
-  .panel .approvals{font-size:10px;letter-spacing:.1em;line-height:1.7;opacity:.65;text-transform:uppercase;margin:14px 0 18px;border-top:1px solid var(--line);padding-top:14px}
-  .panel .open-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;transition:gap .3s}
-  .panel .open-link:hover{gap:12px}
-  .back-link{display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:14px;cursor:pointer;color:var(--bone)}
-  .back-link:hover{opacity:1;color:var(--gold)}
+  #visit{background:#0b0b0e}
+  #visit .inner{max-width:820px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:26px;align-items:center}
+  #visit h3{font-size:clamp(34px,6vw,64px)}
+  #visit .addr{font-size:13px;line-height:1.9;opacity:.8;letter-spacing:.04em}
+  .vbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .vbtn{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:14px 26px;transition:.3s;border:1px solid var(--gold);color:var(--gold)}
+  .vbtn:hover{background:var(--gold);color:var(--ink)}
+  .vbtn.solid{background:var(--gold);color:var(--ink)}
+  .vbtn.solid:hover{background:var(--bone);border-color:var(--bone)}
+  .vbtn svg{width:16px;height:16px;fill:currentColor}
 
-  .marker{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;background:none;border:none;padding:14px}
-  .marker i{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(200,164,92,.9);transition:.3s;margin:0 auto}
-  .marker em{display:block;font-style:normal;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);
-    opacity:0;transition:.3s;margin-top:7px;background:rgba(12,14,19,.7);padding:4px 8px;border-radius:6px;white-space:nowrap}
-  .marker:hover i,.marker.on i{width:34px;background:#fff}
-  .marker:hover em{opacity:1}
+  footer{padding:60px 6vw 120px;text-align:center;display:flex;flex-direction:column;gap:14px}
+  footer .brand{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.18em;text-transform:uppercase}
+  footer .fine{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;line-height:2}
 
-  .pill-continue{position:absolute;right:clamp(18px,4vw,56px);bottom:34px;z-index:5;
-    background:rgba(12,14,19,.6);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;
-    padding:11px 20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);cursor:pointer;transition:.3s;font-family:inherit}
-  .pill-continue:hover{border-color:var(--gold);color:var(--gold)}
-
-  .panel-nav{display:flex;gap:10px;margin-top:20px}
-  .panel-nav button{flex:1;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--bone);padding:9px 0;font-size:10px;letter-spacing:.18em;cursor:pointer;transition:.3s;font-family:inherit;text-transform:uppercase}
-  .panel-nav button:hover{border-color:var(--gold);color:var(--gold)}
-
-  .timeblock{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:16px}
-  .timeblock .tl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-  .timeblock input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;
-    background:linear-gradient(90deg,#f7d9a0 0%,#e8eef6 32%,#e0935c 66%,#22304e 100%);outline:none;cursor:pointer}
-  .timeblock input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--bone);border:2px solid var(--ink);box-shadow:0 0 10px rgba(0,0,0,.5)}
-  .timeblock input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--bone);border:2px solid var(--ink)}
-  .timeblock .ticks{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:8px}
-  .timeblock .note{font-size:14px;line-height:1.6;opacity:.75;font-weight:300;margin-top:12px;font-style:italic;font-family:'Cormorant Garamond',serif}
-
-  #planOverlay{position:fixed;inset:0;z-index:95;background:#0d1420;display:none;overflow:auto}
-  #planOverlay.open{display:block}
-  #planOverlay .wrap{max-width:1160px;margin:0 auto;padding:110px 24px 60px;display:grid;grid-template-columns:340px 1fr;gap:44px}
-  #planOverlay h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:32px;margin:10px 0 4px}
-  #planOverlay .plist{margin-top:22px;border-top:1px solid var(--line)}
-  #planOverlay .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:.25s}
-  #planOverlay .prow:hover{background:rgba(200,164,92,.07);padding-left:10px}
-  #planOverlay .prow .pn{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
-  #planOverlay .prow .pp{font-size:11px;color:var(--gold);white-space:nowrap}
-  #planOverlay .prow .pa{display:block;font-size:9px;letter-spacing:.12em;opacity:.55;margin-top:3px;text-transform:uppercase}
-  #planOverlay .carry{margin-top:20px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-  #planOverlay .schematic{background:#0a1020;border:1px solid rgba(120,160,220,.18);border-radius:14px;padding:18px;min-height:60vh;display:flex;flex-direction:column}
-  #planOverlay .schematic .cap{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;margin-top:12px;text-align:center}
-  #planClose{position:fixed;top:26px;right:30px;z-index:96;background:rgba(12,14,19,.7);border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:10px 20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit}
-  #planClose:hover{border-color:var(--gold);color:var(--gold)}
-
-  #location .stickywrap{padding:110px 24px;max-width:1160px;margin:0 auto}
-  #location .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:10px;flex-wrap:wrap}
-  #location h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
-  #location h2 em{color:var(--gold);font-style:italic}
-  .locrow{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);transition:.25s;cursor:pointer}
-  .locrow:hover{background:rgba(200,164,92,.06);padding-left:12px}
-  .locrow .no{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold)}
-  .locrow .ln{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.4vw,28px);font-weight:300}
-  .locrow .la{font-size:11px;letter-spacing:.1em;opacity:.65;text-transform:uppercase;margin-top:3px}
-  .locrow .lp{font-size:13px;color:var(--gold);white-space:nowrap;text-align:right}
-  .locrow .lp small{display:block;font-size:9px;opacity:.6;letter-spacing:.1em;margin-top:3px}
-
-  #amenities .stickywrap{padding:30px 24px;max-width:1160px;margin:0 auto}
-  #amenities h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4vw,48px);margin-bottom:8px}
-  #amenities .lead{font-size:13px;opacity:.75;font-weight:300;max-width:520px;margin-bottom:44px}
-  .agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .acell{background:var(--ink);padding:30px 26px}
-  .acell .an{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);font-weight:300}
-  .acell h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:19px;margin:12px 0 8px}
-  .acell p{font-size:11.5px;line-height:1.65;opacity:.7;font-weight:300}
-
-  #visit .stickywrap{display:flex;align-items:center;justify-content:center;text-align:center}
-  #visit canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
-    #visit .inner{position:relative;z-index:2;padding:0 22px}
-  #visit h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,5.4vw,64px);line-height:1.05;margin:14px 0 10px}
-  #visit .vsub{font-size:12.5px;letter-spacing:.1em;opacity:.85;font-weight:300;margin-bottom:34px}
-  #visit .vbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .vbtn{border:1px solid var(--gold);border-radius:999px;padding:14px 30px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--gold);text-decoration:none;transition:.3s}
-  .vbtn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-  .vbtn:hover{transform:translateY(-2px)}
-
-  footer{border-top:1px solid var(--line);padding:44px 24px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.06em;opacity:.75;max-width:1160px;margin:0 auto}
-  footer p{line-height:1.8}
-
-  /* ---- v6: reel-matched chrome ---- */
-  #nav{transition:top .7s cubic-bezier(.65,0,.35,1),width .7s cubic-bezier(.65,0,.35,1),border-radius .7s,background .7s,padding .7s,opacity .8s}
-  #nav.bar{top:0;width:100vw;border-radius:0;border-left:none;border-right:none;border-top:none;background:rgba(12,14,19,.35);padding:16px 4vw}
-
-  #skipLink{position:absolute;bottom:34px;right:clamp(18px,4vw,56px);z-index:3;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bone);opacity:.75;text-decoration:none;cursor:pointer;transition:.3s;background:none;border:none;font-family:inherit}
-  #skipLink:hover{opacity:1;color:var(--gold)}
-
-  .hcap{position:absolute;left:clamp(18px,4vw,56px);bottom:13vh;z-index:2;max-width:400px;opacity:0;pointer-events:none}
-  .hcap .hk{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-  .hcap .hl{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.15;text-shadow:0 2px 30px rgba(0,0,0,.6)}
-
-  #flip{position:absolute;right:clamp(18px,3vw,40px);top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:6px;opacity:0}
-  .fdig{background:rgba(8,10,14,.88);border:1px solid var(--line);border-radius:7px;min-width:42px;padding:10px 0;text-align:center;font-size:26px;font-weight:300;position:relative}
-  .fdig::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(236,231,221,.14)}
-
-  #pkTip{position:absolute;z-index:4;pointer-events:none;background:rgba(10,12,17,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-140%);transition:left .3s,top .3s}
-  #pkTip b{color:var(--gold);font-weight:400}
-
-  .panel .div{border:none;border-top:1px solid var(--line);margin:14px 0}
-  .panel .bignum{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:52px;line-height:1;margin:2px 0 8px}
-  .panel .ital{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;opacity:.8;margin:8px 0 14px}
-  .panel .foot{font-size:12px;font-style:italic;opacity:.55;margin-top:14px;font-family:'Cormorant Garamond',serif}
-  .bigtime{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:42px;line-height:1;margin-bottom:12px}
-  .sliderrow{display:flex;align-items:center;gap:12px}
-  .sliderrow input{flex:1}
-  .nightlab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
-  .sunset{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:12px}
-  .btn-light{display:inline-block;background:var(--bone);color:var(--ink);border:none;border-radius:999px;padding:11px 22px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit;text-decoration:none;transition:.3s}
-  .btn-light:hover{background:var(--gold)}
-  .btn-outline{display:inline-block;background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:999px;padding:11px 22px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit;text-decoration:none;transition:.3s;margin-left:10px}
-  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-
-  #wipe{position:fixed;top:-10%;bottom:-10%;left:0;width:130%;z-index:200;pointer-events:none;background:linear-gradient(100deg,#0c0e13 55%,#182135 100%);transform:translateX(-115%) skewX(-7deg)}
-
-  #sound{position:fixed;left:18px;bottom:52px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--bone);cursor:pointer;font-family:inherit;transition:.3s}
+  #credit{position:fixed;left:18px;bottom:16px;z-index:80;max-width:min(560px,72vw);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;line-height:1.8;pointer-events:none}
+  #sound{position:fixed;right:18px;bottom:16px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:rgba(16,16,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--bone);cursor:pointer;font-family:inherit;transition:.3s}
   #sound:hover{border-color:var(--gold);color:var(--gold)}
-  #autoscroll{position:fixed;left:18px;bottom:96px;z-index:80;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;color:var(--bone);cursor:pointer;transition:.3s;padding:0}
-  #autoscroll:hover{border-color:var(--gold);color:var(--gold)}
-  #autoscroll.on{border-color:var(--gold);color:var(--gold)}
-
-  #sheet{position:fixed;inset:0;z-index:96;background:#0b0f18;display:none;overflow:auto}
-  #sheet.open{display:block}
-  #sheet .wrap{max-width:1160px;margin:0 auto;padding:110px 24px 70px;display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:54px;align-items:center}
-  #sheet h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.4vw,44px);margin:8px 0 6px}
-  #sheet .spec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:24px}
-  #sheet .bignum{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px;margin:4px 0 2px}
-  #sheet .unit{font-size:11px;opacity:.6;letter-spacing:.1em;margin-bottom:20px}
-  #sheet .note2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;opacity:.8;margin:18px 0 24px;line-height:1.5}
-  #sheet .rera{font-size:8.5px;letter-spacing:.08em;opacity:.5;margin-top:22px;line-height:1.7;text-transform:uppercase}
-  .plancard{background:#f2eee6;color:#182032;border-radius:8px;transform:rotate(-1.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55);padding:34px 34px 22px;transition:transform 9s ease}
-  .plancard .legend{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#5a6478;margin-bottom:16px}
-  .plancard svg{width:100%;height:auto;display:block}
-  .plancard .swatches{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
-  .plancard .swatches i{width:16px;height:16px;border-radius:3px;display:block}
-
-  #planOverlay .prow .chk{display:inline-block;width:11px;height:11px;border:1px solid var(--gold-dim);border-radius:3px;margin-right:12px;vertical-align:1px}
-  #planOverlay .back-link{margin-bottom:6px}
-
-  @media (max-width:820px){
-    #sheet .wrap{grid-template-columns:1fr;padding-top:90px}
-    .plancard{transform:rotate(-.8deg)}
-    #flip{top:auto;bottom:24vh;transform:none}
-    #sound{left:auto;right:18px;bottom:16px}
-    #autoscroll{left:auto;right:18px;bottom:62px}
-    .hcap{bottom:20vh;max-width:76vw}
-    #skipLink{bottom:auto;top:88px}
-    #nav .links{display:none}
-    #dots{display:none}
-    .panel{top:auto;bottom:88px;transform:none;width:calc(100vw - 36px)}
-    .pill-continue{bottom:auto;top:86px;right:18px}
-    .stickywrap{height:100svh}
-    #location .stickywrap{padding:76px 18px}
-    #amenities .stickywrap{padding:24px 18px}
-    #planOverlay .wrap{grid-template-columns:1fr;padding-top:90px}
-    .locrow{grid-template-columns:44px 1fr;gap:10px}
-    .locrow .lp{grid-column:2;text-align:left}
-    #heroContent h1{letter-spacing:.18em}
+  #autoscroll{position:fixed;right:18px;bottom:62px;z-index:80;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(16,16,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;color:var(--bone);cursor:pointer;transition:.3s;padding:0}
+  #autoscroll:hover,#autoscroll.on{border-color:var(--gold);color:var(--gold)}
+  @media(min-width:821px){
+    #sound{right:18px;bottom:16px}
+    #autoscroll{right:18px;bottom:62px}
   }
 </style>
 </head>
 <body>
 
-<nav id="nav" class="bar">
-  <div class="links">
-    <a href="#layouts">The Layouts</a>
-    <a href="#plots">Plots</a>
-    <a href="#location">Location</a>
-    <a href="#amenities">Amenities</a>
-  </div>
-  <div class="wordmark">Gruha <span>Nirman</span></div>
-  <div class="right">
-    <a class="btn-visit" href="#visit">Book a Visit</a>
-    <button id="burger" aria-label="Menu"><i></i><i></i></button>
-  </div>
+<nav id="nav">
+  <div class="wordmark">Velvet <span>&amp;</span> Mane</div>
+  <a class="book" id="navBook" href="#" target="_blank" rel="noopener">Book a chair</a>
 </nav>
 
-<div id="menu">
-  <a href="#layouts">The Layouts</a>
-  <a href="#plots">Plots</a>
-  <a href="#location">Location</a>
-  <a href="#amenities">Amenities</a>
-  <a href="#visit">Book a Visit</a>
-</div>
+<section id="hero" class="stage">
+  <div class="sticky">
+    <canvas id="heroCanvas" class="frame"></canvas>
+    <div class="vignette"></div>
+    <div id="heroContent">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="#efe9e0" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="32" cy="32" r="26" opacity=".6"/>
+        <path d="M22 44 C22 30 26 20 32 20 C38 20 42 30 42 44"/>
+        <path d="M27 44 C27 34 29 27 32 27 C35 27 37 34 37 44"/>
+      </svg>
+      <h1>Velvet <em>&amp;</em> Mane</h1>
+      <p>A unisex studio for cuts, colour and calm. Siripuram, Visakhapatnam.</p>
+    </div>
+    <div class="heroHint">Scroll</div>
+  </div>
+</section>
 
-<div id="dots">
-  <a href="#hero" data-sec="hero" class="on"></a>
-  <a href="#layouts" data-sec="layouts"></a>
-  <a href="#plots" data-sec="plots"></a>
-  <a href="#location" data-sec="location"></a>
-  <a href="#amenities" data-sec="amenities"></a>
-  <a href="#visit" data-sec="visit"></a>
-</div>
+<section id="word">
+  <div>
+    <div class="wordeyebrow mono-label">Velvet &amp; Mane Studio · Siripuram</div>
+    <h2>Hair that holds its shape <em>long after</em> you leave the chair.</h2>
+  </div>
+</section>
 
-<div id="credit">AI-generated visual concepts · Approvals listed per layout · Music: Airport Lounge, Kevin MacLeod, CC BY 4.0</div>
+<section id="services" class="panel">
+  <div class="eyebrow mono-label">The menu</div>
+  <h3>What the chair does best</h3>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.4 7.6 20 19M8.4 16.4 20 5"/></svg>
+      <h4>Signature cut</h4>
+      <p>Consultation, precision cut, wash and finish. Styled for your face shape and routine, not a template.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24"><path d="M12 3 C8 8 6 11 6 14.5 A6 6 0 0 0 18 14.5 C18 11 16 8 12 3 Z"/><path d="M9.5 14.5 a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      <h4>Colour &amp; gloss</h4>
+      <p>Global colour, balayage and gloss treatments with strand tests first. Ammonia-free options on request.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24"><path d="M4 17 C7 13 9 13 12 17 C15 21 17 21 20 17"/><path d="M4 10 C7 6 9 6 12 10 C15 14 17 14 20 10"/></svg>
+      <h4>Spa &amp; ritual</h4>
+      <p>Scalp massage, steam and masque rituals. Forty quiet minutes with warm towels and no phone calls.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24"><path d="M12 4 l2.2 4.6 5 .6 -3.7 3.4 1 4.9 -4.5 -2.5 -4.5 2.5 1 -4.9 -3.7 -3.4 5 -.6 Z"/></svg>
+      <h4>Bridal &amp; occasion</h4>
+      <p>Trials, day-of styling and party looks, at the studio or your venue. Group bookings welcome.</p>
+    </div>
+  </div>
+</section>
+
+<section id="film" class="stage">
+  <div class="sticky">
+    <canvas id="filmCanvas" class="frame"></canvas>
+    <div class="vignette"></div>
+  </div>
+</section>
+
+<section id="prices" class="panel">
+  <div class="eyebrow mono-label">Honest pricing</div>
+  <h3>No surprises at the counter</h3>
+  <div class="rows">
+    <div class="row"><span class="name">Signature cut</span><span class="meta">60 min · consult included</span></div>
+    <div class="row"><span class="name">Cut &amp; beard</span><span class="meta">75 min · hot towel finish</span></div>
+    <div class="row"><span class="name">Global colour</span><span class="meta">from 120 min · strand test first</span></div>
+    <div class="row"><span class="name">Balayage &amp; gloss</span><span class="meta">half day · toner included</span></div>
+    <div class="row"><span class="name">Hair spa ritual</span><span class="meta">40 min · steam and masque</span></div>
+    <div class="row"><span class="name">Bridal styling</span><span class="meta">trial plus day-of · venue visits</span></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="inner panel">
+    <div class="eyebrow mono-label">Visit the studio</div>
+    <h3 class="serif">Come sit in the chair.</h3>
+    <p class="addr">2nd Floor, Sapphire Lane, Siripuram,<br>Visakhapatnam 530003<br>Open Tue to Sun, 10 am to 8 pm</p>
+    <div class="vbtns">
+      <a class="vbtn solid" id="waBook" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.4 1.3z"/></svg>
+        Book on WhatsApp
+      </a>
+      <a class="vbtn" id="waCall" href="#">Plan a bridal trial</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Velvet &amp; Mane Studio</div>
+  <div class="fine">Demo concept by IT Prior Innovations · Siripuram, Visakhapatnam<br>Visuals are concept footage. Music composed in-house for this demo.</div>
+</footer>
+
+<div id="credit">Demo concept site by IT Prior Innovations</div>
 <audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
 <button id="sound">Sound · Off</button>
 <button id="autoscroll" aria-label="Auto scroll" title="Auto scroll">
   <svg id="asPlay" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
   <svg id="asPause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
 </button>
-<div id="wipe"></div>
-
-<section id="hero">
-  <div id="heroSticky">
-    <canvas id="heroCanvas" width="1280" height="720"></canvas>
-    <div id="heroContent">
-      <svg width="92" height="64" viewBox="0 0 92 64" fill="none" stroke="#ece7dd" stroke-width="1.4">
-        <path d="M6 60 V28 C6 12 24 4 46 4 C68 4 86 12 86 28 V60"/>
-        <path d="M18 60 V32 C18 21 30 14 46 14 C62 14 74 21 74 32 V60"/>
-        <path d="M32 60 V40 C32 33 38 28 46 28 C54 28 60 33 60 40 V60"/>
-        <line x1="2" y1="60" x2="90" y2="60"/>
-      </svg>
-      <h1>Gruha Nirman</h1>
-      <div class="sub">Projects</div>
-      <p class="tag">Seven plotted communities across Visakhapatnam &amp; Vizianagaram, from ₹12,500 a square yard.</p>
-    </div>
-    <div id="heroHint">Scroll</div>
-    <button id="skipLink">Skip to the layouts &rarr;</button>
-    <div class="hcap" id="cap1">
-      <div class="hk">The Corridor</div>
-      <div class="hl">Seven plotted communities along NH-16, from the city to the foothills.</div>
-    </div>
-    <div class="hcap" id="cap2">
-      <div class="hk">The Ground</div>
-      <div class="hl">Every layout VMRDA-approved, every plot walked with you before you decide.</div>
-    </div>
-    <div id="flip"><div class="fdig" id="fd0">0</div><div class="fdig" id="fd1">1</div></div>
-  </div>
-</section>
-
-<section id="word">
-  <div class="wordwrap">
-    <div class="wordeyebrow mono-label">Gruha Nirman · Visakhapatnam</div>
-    <div class="bigword">HOME</div>
-    <div class="wordsub mono-label">the word every layout is built around</div>
-  </div>
-</section>
-
-<section id="layouts" class="stage">
-  <div class="stickywrap">
-  <canvas class="bg" id="pickerCanvas" width="1280" height="720"></canvas>
-  <div class="scrim"></div>
-  <div class="panel">
-    <h2>Pick your layout</h2>
-    <div class="kicker">Choose a layout to see its plots</div>
-    <hr class="div">
-    <div class="mono-label">Layout</div>
-    <div class="bignum" id="pkNum">01</div>
-    <div class="sub2" id="pkArea" style="margin-bottom:6px">E Airport City · Denkada, Vizag</div>
-    <div class="mono-label" id="pkAvail" style="opacity:.85">7 of 7 layouts open</div>
-    <div class="ital">From <span id="pkPrice">₹16,500</span> per sq yd</div>
-    <button class="open-link" id="pkOpen">Open Layout 01 →</button>
-    <div class="approvals" id="pkAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
-    <div class="foot">Availability is indicative, call to confirm a plot.</div>
-    <div class="panel-nav">
-      <button id="pkPrev">← Prev</button>
-      <button id="pkNext">Next →</button>
-    </div>
-  </div>
-  <div id="pkTip"><b id="pkTipN">LAYOUT 01</b> →</div>
-  <div id="markers"></div>
-  <button class="pill-continue" id="pkContinue">Continue without picking →</button>
-  </div>
-</section>
-
-<section id="plots" class="stage">
-  <div class="stickywrap">
-  <canvas class="bg" id="detailCanvas" width="1280" height="720"></canvas>
-  <div class="scrim"></div>
-  <div class="panel">
-    <span class="back-link" id="dtBack">← Back to the layouts</span>
-    <h2 id="dtName">E Airport City</h2>
-    <div class="ital" id="dtArea" style="margin-top:2px">Denkada, Vizag, a plotted community by Gruha Nirman Projects.</div>
-    <div class="timeblock">
-      <div class="tl">Your evening, before you buy</div>
-      <div class="bigtime" id="bigTime">5:28 pm</div>
-      <div class="sliderrow">
-        <input type="range" id="timeSlider" min="0" max="3" step="0.01" value="1">
-        <span class="nightlab">Night</span>
-      </div>
-      <div class="sunset">Sunset today 5:28 PM</div>
-      <div class="note" id="timeNote">Midday light over the layout, drag to see the same ground at dusk and after dark.</div>
-    </div>
-    <div class="stat" style="margin-top:14px"><span id="dtPrice">₹16,500</span> <small>/ sq yd · +₹200 north, east &amp; corner</small></div>
-    <div class="approvals" id="dtAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
-    <div style="margin-top:6px">
-      <button class="btn-light" id="dtAll">The seven layouts</button>
-      <button class="btn-outline" id="dtVisit">Book a visit</button>
-    </div>
-  </div>
-  <button class="pill-continue" id="dtContinue">On to location ↓</button>
-  </div>
-</section>
-
-<div id="planOverlay">
-  <button id="planClose">Close ✕</button>
-  <div class="wrap">
-    <div>
-      <span class="back-link" id="planBack">← Back to the layouts</span>
-      <h3>All seven layouts</h3>
-      <div class="mono-label" style="opacity:.7">Approved plotted communities across Vizag &amp; Vizianagaram</div>
-      <div class="mono-label" style="color:var(--gold);margin-top:14px">7 layouts · from ₹12,500 / sq yd</div>
-      <div class="plist" id="planList"></div>
-      <div class="mono-label" style="font-style:italic;text-transform:none;letter-spacing:.04em;opacity:.55;margin-top:16px">Availability is indicative, call to confirm a plot.</div>
-      <div class="carry">Open a layout to carry on</div>
-    </div>
-    <div class="schematic">
-      <svg id="planSvg" viewBox="0 0 800 520" width="100%" style="flex:1" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="cap">Indicative arrangement, not to scale, the registered layout plan governs</div>
-    </div>
-  </div>
-</div>
-
-<div id="sheet">
-  <div class="wrap">
-    <div>
-      <span class="back-link" id="shBack">← Back to layout 01</span>
-      <h3 id="shName">E Airport City</h3>
-      <div class="spec" id="shSpec">Plots · Denkada, Vizag · Layout 01</div>
-      <div class="mono-label" style="color:var(--gold)">Price</div>
-      <div class="bignum" id="shPrice">₹16,500</div>
-      <div class="unit">per sq yd · +₹200 north, east &amp; corner facing</div>
-      <div class="mono-label" style="color:var(--gold)">Approvals</div>
-      <div class="unit" id="shAppr" style="margin-bottom:0">VMRDA 89/2020/1167 · RERA P02270065681</div>
-      <p class="note2" id="shNote">Every plot in this layout is walked with you before you decide, documents in hand.</p>
-      <a class="btn-light" id="shVisit" href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit." target="_blank" rel="noopener">Book a visit</a>
-      <button class="btn-outline" id="shPlan">Download the plan</button>
-      <div class="rera" id="shRera">Approvals: VMRDA 89/2020/1167 · RERA P02270065681. Plot premiums per the current price schedule.</div>
-    </div>
-    <div class="plancard" id="planCard">
-      <div class="legend"><span>Gruha Nirman</span><span id="shLegend">Layout 01 · ₹16,500 / sq yd</span></div>
-      <svg id="sheetSvg" viewBox="0 0 760 480"></svg>
-      <div class="swatches"><i style="background:#9aa3ad"></i><i style="background:#5a7ca8"></i><i style="background:#c8a45c"></i></div>
-    </div>
-  </div>
-</div>
-
-<section id="location">
-  <div class="stickywrap">
-  <div class="head">
-    <h2>Seven communities,<br><em>one coastline</em></h2>
-    <div class="mono-label" style="max-width:280px;line-height:1.9">Visakhapatnam city to the Vizianagaram foothills, every layout on or off the NH-16 corridor</div>
-  </div>
-  <div id="locList"></div>
-  </div>
-</section>
-
-<section id="amenities">
-  <div class="stickywrap">
-  <h2>What every layout carries</h2>
-  <p class="lead">What we can put in writing is what you see here, approval numbers, registration, and the plot premiums, per the current price schedule.</p>
-  <div class="agrid">
-    <div class="acell"><div class="an">01</div><h4>VMRDA-approved layouts</h4><p>Every community is an approved plotted layout, approval numbers are printed on each layout's page and quoted on request.</p></div>
-    <div class="acell"><div class="an">02</div><h4>RERA-registered</h4><p>E Airport City (P02270065681), Manikandan Greencity I (P03250175836) and Punyagiri Township (P02300066406) carry live RERA registrations.</p></div>
-    <div class="acell"><div class="an">03</div><h4>North, east &amp; corner plots</h4><p>Vastu-preferred north- and east-facing plots and corner plots are available across layouts at +₹200 per square yard.</p></div>
-    <div class="acell"><div class="an">04</div><h4>Guided site visits</h4><p>Call 97049 55988 or write to gruhanirmanprojects@gmail.com, we walk every layout with you before you decide.</p></div>
-  </div>
-  </div>
-</section>
-
-<section id="stats">
-  <div class="stickywrap statswrap">
-    <div class="mono-label" style="color:var(--gold)">Gruha Nirman in numbers</div>
-    <h2>Building the coast,<br><em>plot by plot</em></h2>
-    <div class="statgrid">
-      <div class="stat"><div class="statn" data-n="7" data-pad="2">00</div><div class="statl">approved layouts</div></div>
-      <div class="stat"><div class="statn" data-n="6" data-pad="2">00</div><div class="statl">locations across Vizag &amp; Vizianagaram</div></div>
-      <div class="stat"><div class="statn" data-n="3" data-pad="2">00</div><div class="statl">live RERA registrations</div></div>
-      <div class="stat"><div class="statn" data-n="12500" data-pre="₹" data-pad="0">₹0</div><div class="statl">starting price per sq yd</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="visit">
-  <div class="stickywrap">
-  <canvas id="visitCanvas" width="1280" height="720"></canvas>
-  <div class="inner">
-    <div class="mono-label" style="color:var(--gold)">Book a visit</div>
-    <h2>Come walk<br>the ground.</h2>
-    <p class="vsub">Flat 101 &amp; 102, Block-7, Paras Paradise, Old Dairy Farm, Visakhapatnam 530040</p>
-    <div class="vbtns">
-      <a class="vbtn" href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit.">WhatsApp us</a>
-      <a class="vbtn ghost" href="tel:+919704955988">Call 97049 55988</a>
-    </div>
-  </div>
-  </div>
-</section>
-
-<footer>
-  <div>
-    <p class="serif" style="font-size:18px;letter-spacing:.18em;text-transform:uppercase">Gruha Nirman Projects</p>
-    <p>MD: D. Santosh · Flat 101 &amp; 102, Block-7, Paras Paradise,<br>Old Dairy Farm, Visakhapatnam 530040</p>
-  </div>
-  <div style="text-align:right">
-    <p>97049 55988 · gruhanirmanprojects@gmail.com</p>
-    <p>All visuals are AI-generated concepts · Approvals per layout above</p>
-  </div>
-</footer>
 
 <script>
+// ===== CONFIG (edit here) =====
+const CONFIG = {
+  salonName: 'Velvet & Mane Studio',
+  whatsappNumber: '910000000000', // DEMO PLACEHOLDER, not a real booking number. Replace with the studio's real WhatsApp number.
+  whatsappText: "Hi Velvet & Mane Studio, I'd like to book a chair.",
+  frames: {
+    hero:  { dir: 'frames-p/hero',  count: 48, prefix: 'f', ext: 'jpg' },
+    film:  { dir: 'frames-p/film',  count: 48, prefix: 'f', ext: 'jpg' }
+  }
+};
+document.getElementById('waBook').href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(CONFIG.whatsappText);
+document.getElementById('navBook').href = document.getElementById('waBook').href;
+document.getElementById('waCall').href = document.getElementById('waBook').href;
+
 gsap.registerPlugin(ScrollTrigger);
+gsap.to('#nav', { opacity: 1, duration: 1, delay: .4 });
 
-const PROJECTS = [
-  { id:'airport', seq:'night', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', mx:34, my:38 },
-  { id:'hp3', seq:'visit2', n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:56, my:30 },
-  { id:'gc1', seq:'hero2', n:3, name:'Manikandan Greencity I', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA LP 20/2025 · RERA P03250175836', video:'assets/film-river.mp4', mx:70, my:46 },
-  { id:'gc2', seq:'picker2', n:4, name:'Manikandan Greencity II', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA-approved layout', video:'assets/film-flow.mp4', mx:48, my:56 },
-  { id:'river', seq:'hero2', n:5, name:'River Front @ Bhimili', area:'Chittivalasa, Bheemili', price:'₹31,500', appr:'VMRDA-approved layout', video:'assets/film-river.mp4', mx:62, my:66 },
-  { id:'ananda', seq:'visit2', n:6, name:'New Anandapuram', area:'Anandapuram, Vizag', price:'₹36,500', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:78, my:60 },
-  { id:'punyagiri', seq:'picker2', n:7, name:'Punyagiri Township', area:'Thatipudi, Vizianagaram dist.', price:'₹12,500', appr:'VMRDA LP 47/2025/1167 · RERA P02300066406', video:'assets/film-flow.mp4', mx:40, my:72 },
-];
-let current = 0;
-const NN = i => String(i + 1).padStart(2, '0');
-/* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
-   and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
-const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48 };
-/* portrait-native masters exist for these sequences (9:16 phone footage); others fall back to landscape frames */
-const P_SEQ = { hero2: true, picker2: true, night: true, visit2: true };
-const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
-const seqAssets = {};
-function pad3(n){ return String(n).padStart(3, '0'); }
-function FrameSeq(canvas, name){
-  this.c = canvas; this.ctx = canvas.getContext('2d');
-  this.frame = 0; this.target = 0; this.lastSet = 0; this.phase = Math.random() * 6;
-  this.name = name; this.count = SEQ[name];
-  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
-  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
-}
-FrameSeq.prototype.assetKey = function(){ return ((PQ.matches && P_SEQ[this.name]) ? 'p:' : 'l:') + this.name; };
-FrameSeq.prototype.assetDir = function(){ return (PQ.matches && P_SEQ[this.name]) ? 'frames-p' : 'frames'; };
-FrameSeq.prototype.swap = function(name){
-  if (this.name === name) return;
-  this.name = name; this.count = SEQ[name];
-  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
-  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
-  this.frame = 0; this.target = 0;
-  this.load();
-};
-FrameSeq.prototype.reloadForAspect = function(){
-  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
-  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
-  this.load();
-};
-FrameSeq.prototype.fitCanvas = function(){
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const r = this.c.getBoundingClientRect();
-  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-  if (w > 0 && h > 0 && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; }
-};
-FrameSeq.prototype.load = function(){
-  if (this.loading) return; this.loading = true;
-  const dir = this.assetDir();
-  for (let i = 0; i < this.count; i++){
-    let im = this.imgs[i];
-    if (!im) {
-      im = new Image();
-      im.src = dir + '/' + this.name + '/f' + pad3(i + 1) + '.jpg';
-      this.imgs[i] = im;
-      im.onload = () => { this.loaded++; if (!this.drew) this.draw(this.frame); if (this.loaded >= this.count) this.ready = true; };
-    } else if (im.complete && im.naturalWidth) { this.loaded++; }
+// ===== Frame-scrub canvases (portrait-native, DPR aware) =====
+function setupScrub(canvasId, spec, triggerSel) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const frames = [];
+  let loaded = 0, ready = false;
+  for (let i = 1; i <= spec.count; i++) {
+    const img = new Image();
+    img.src = spec.dir + '/' + spec.prefix + String(i).padStart(3, '0') + '.' + spec.ext;
+    img.onload = () => { if (++loaded === spec.count) { ready = true; draw(current); } };
+    img.onerror = () => { if (++loaded === spec.count) { ready = frames.some(f => f && f.naturalWidth); draw(current); } };
+    frames.push(img);
   }
-  if (this.loaded >= this.count) { this.ready = true; this.draw(this.frame); }
-};
-/* pointer drift: a small damped parallax keeps every canvas alive between scrolls (like the reference's camera drift) */
-const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-window.addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; }, { passive: true });
-FrameSeq.prototype.draw = function(f){
-  f = Math.max(0, Math.min(this.count - 1, Math.round(f)));
-  const im = this.imgs[f];
-  if (im && im.complete && im.naturalWidth) {
-    this.fitCanvas();
-    const cw = this.c.width, ch = this.c.height, iw = im.naturalWidth, ih = im.naturalHeight;
-    const z = 1.06, s = Math.max(cw / iw, ch / ih) * z, w = iw * s, h = ih * s;
-    const ox = (cw - w) / 2 - ptr.x * 26, oy = (ch - h) / 2 - ptr.y * 15;
-    this.ctx.drawImage(im, ox, oy, w, h); this.drew = true; this.frame = f;
+  let current = 0;
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    draw(current);
   }
-};
-FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); this.lastSet = performance.now(); };
-FrameSeq.prototype.tick = function(now){
-  if (this.pos === undefined) this.pos = this.frame;
-  const diff = this.target - this.pos;
-  if (Math.abs(diff) > .05) { this.pos += diff * .25; this.draw(this.pos); this.phase = 0; }
-  else if (now - this.lastSet > 800 && this.drew) {
-    this.phase += .010;
-    const w = (Math.sin(this.phase) + 1) / 2;
-    this.draw(this.target - 6 + 12 * w);
+  function draw(idx) {
+    const img = frames[idx];
+    ctx.fillStyle = '#101013';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (!img || !img.naturalWidth) return;
+    const cw = canvas.width, ch = canvas.height, iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(cw / iw, ch / ih);
+    const w = iw * s, h = ih * s;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
-  else if (this.drew && (Math.abs(ptr.x - (this.px || 0)) > .004 || Math.abs(ptr.y - (this.py || 0)) > .004)) {
-    this.px = ptr.x; this.py = ptr.y; this.draw(this.frame);
-  }
-};
-const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'hero2');
-const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2');
-const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'night');
-const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'visit2');
-heroSeq.load();
-PQ.addEventListener('change', () => { heroSeq.reloadForAspect(); pickerSeq.reloadForAspect(); detailSeq.reloadForAspect(); visitSeq.reloadForAspect(); });
-window.addEventListener('resize', () => { heroSeq.fitCanvas(); pickerSeq.fitCanvas(); detailSeq.fitCanvas(); visitSeq.fitCanvas(); heroSeq.draw(heroSeq.frame); pickerSeq.draw(pickerSeq.frame); detailSeq.draw(detailSeq.frame); visitSeq.draw(visitSeq.frame); });
-ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
-ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
-ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
-(function seqTick(){
-  const step = () => { const now = performance.now(); ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045; heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-})();
-
-/* nav intro + burger */
-/* nav intro: full-width bar morphs to floating pill (like the reference) */
-const navEl = document.getElementById('nav');
-gsap.to('#nav', { opacity: 1, duration: .8, delay: .3 });
-setTimeout(() => navEl.classList.remove('bar'), 950);
-const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
-
-/* hero: scroll-scrubbed video (one continuous shot, like the reference) */
-const flipEl = document.getElementById('flip'), fd0 = document.getElementById('fd0'), fd1 = document.getElementById('fd1');
-const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
-let flipN = 1;
-function capFade(p, a, b){ const w = (b - a) / 2, c = (a + b) / 2; return Math.max(0, 1 - Math.abs(p - c) / w); }
-function bindHeroScrub(){
-  ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5,
-    onUpdate: st => {
-      heroSeq.setProgress(st.progress);
-      const p = st.progress;
-      const n = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
-      if (n !== flipN) { flipN = n; fd0.textContent = '0'; fd1.textContent = String(n);
-        gsap.fromTo(fd1, { rotateX: -88 }, { rotateX: 0, duration: .34, ease: 'power2.out' }); }
-      flipEl.style.opacity = (p > .04 && p < .94) ? 1 : 0;
-      cap1.style.opacity = capFade(p, .16, .36);
-      cap2.style.opacity = capFade(p, .46, .66);
-    } });
-}
-bindHeroScrub();
-
-/* giant masked word: the hero film plays inside the letters, scrubbed (reference: learn-websites reel) */
-gsap.fromTo('.bigword', { backgroundPosition: '50% 12%', scale: .94 }, { backgroundPosition: '50% 88%', scale: 1.06, ease: 'none',
-  scrollTrigger: { trigger: '#word', start: 'top bottom', end: 'bottom top', scrub: .4 } });
-gsap.fromTo('.wordeyebrow, .wordsub', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, stagger: .1,
-  scrollTrigger: { trigger: '#word', start: 'top 45%', toggleActions: 'play none none reverse' } });
-
-/* stats count-up */
-document.querySelectorAll('.statn').forEach(el => {
-  const n = parseInt(el.dataset.n, 10), pad = parseInt(el.dataset.pad || '0', 10), pre = el.dataset.pre || '';
-  const fmt = v => pre + (pad ? String(Math.round(v)).padStart(pad, '0') : Math.round(v).toLocaleString('en-IN'));
-  const o = { v: 0 };
-  ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true,
-    onEnter: () => gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); } }) });
-});
-gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } })
-  .to('#heroContent', { opacity: 0, y: -70, duration: .16 }, .03)
-  .to('#heroHint', { opacity: 0, duration: .1 }, .02);
-
-/* left dots highlight */
-const dotMap = {};
-document.querySelectorAll('#dots a').forEach(a => dotMap[a.dataset.sec] = a);
-['hero','layouts','plots','location','amenities','visit'].forEach(id => {
-  ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
-    onToggle: s => { if (s.isActive) { document.querySelectorAll('#dots a').forEach(x => x.classList.remove('on')); dotMap[id].classList.add('on'); } } });
-});
-
-/* markers on the picker stage */
-const markersEl = document.getElementById('markers');
-PROJECTS.forEach((p, i) => {
-  const b = document.createElement('button');
-  b.className = 'marker' + (i === 0 ? ' on' : '');
-  b.style.left = p.mx + '%'; b.style.top = p.my + '%';
-  b.innerHTML = '<i></i><em>' + NN(i) + ' · ' + p.name + '</em>';
-  b.addEventListener('mouseenter', () => pickLayout(i));
-  b.addEventListener('click', () => { pickLayout(i); openDetail(i); });
-  markersEl.appendChild(b);
-});
-
-function pickLayout(i){
-  const prevNum = document.getElementById('pkNum').textContent;
-  current = i;
-  const p = PROJECTS[i];
-  document.querySelectorAll('.marker').forEach((el, j) => el.classList.toggle('on', j === i));
-  document.getElementById('pkNum').textContent = NN(i);
-  document.getElementById('pkArea').textContent = p.name + ' · ' + p.area;
-  document.getElementById('pkPrice').textContent = p.price;
-  document.getElementById('pkAppr').textContent = p.appr;
-  document.getElementById('pkOpen').textContent = 'Open Layout ' + NN(i) + ' →';
-  document.getElementById('pkTipN').textContent = 'LAYOUT ' + NN(i);
-  const tip = document.getElementById('pkTip');
-  tip.style.left = p.mx + '%'; tip.style.top = p.my + '%';
-  if (NN(i) !== prevNum) gsap.fromTo('#pkNum', { rotateX: -85 }, { rotateX: 0, duration: .4, ease: 'power2.out' });
-}
-document.getElementById('pkPrev').addEventListener('click', () => pickLayout((current + PROJECTS.length - 1) % PROJECTS.length));
-document.getElementById('pkNext').addEventListener('click', () => pickLayout((current + 1) % PROJECTS.length));
-document.getElementById('pkOpen').addEventListener('click', () => openDetail(current));
-document.getElementById('pkContinue').addEventListener('click', () => document.getElementById('plots').scrollIntoView({ behavior: 'smooth' }));
-
-/* diagonal wipe transition, like the reference's scene changes */
-function doWipe(mid){
-  const w = document.getElementById('wipe');
-  gsap.timeline()
-    .fromTo(w, { x: '-115%' }, { x: '0%', duration: .45, ease: 'power3.in' })
-    .add(() => mid && mid())
-    .to(w, { x: '115%', duration: .55, ease: 'power3.out' });
-}
-
-/* detail stage */
-const detailV = document.getElementById('detailCanvas');
-function openDetail(i){
-  pickLayout(i);
-  const p = PROJECTS[i];
-  doWipe(() => {
-    document.getElementById('dtName').textContent = p.name;
-    document.getElementById('dtArea').textContent = p.area + ', a plotted community by Gruha Nirman Projects.';
-    document.getElementById('dtPrice').textContent = p.price;
-    document.getElementById('dtAppr').textContent = p.appr;
-    detailSeq.swap(p.seq || 'night');
-    document.getElementById('plots').scrollIntoView({ behavior: 'auto' });
+  ScrollTrigger.create({
+    trigger: triggerSel, start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: st => { current = Math.min(spec.count - 1, Math.floor(st.progress * spec.count)); if (ready) draw(current); }
   });
+  window.addEventListener('resize', size);
+  size();
 }
-document.getElementById('dtBack').addEventListener('click', () => document.getElementById('layouts').scrollIntoView({ behavior: 'smooth' }));
-document.getElementById('dtVisit').addEventListener('click', () => document.getElementById('visit').scrollIntoView({ behavior: 'smooth' }));
-document.getElementById('dtAll').addEventListener('click', openPlan);
-document.getElementById('dtContinue').addEventListener('click', () => document.getElementById('location').scrollIntoView({ behavior: 'smooth' }));
+setupScrub('heroCanvas', CONFIG.frames.hero, '#hero');
+setupScrub('filmCanvas', CONFIG.frames.film, '#film');
 
-/* time-of-day slider: morning → noon → dusk → night */
-const slider = document.getElementById('timeSlider'), timeNote = document.getElementById('timeNote');
-const bigTime = document.getElementById('bigTime');
-function fmtTime(t){ const mins = 943 + t * 105; let h = Math.floor(mins / 60), m = Math.round(mins % 60); if (m === 60) { h++; m = 0; } const hh = ((h - 1) % 12) + 1; return hh + ':' + String(m).padStart(2, '0') + (h >= 12 ? ' pm' : ' am'); }
-const TIME_NOTES = [
-  'Early sun across the plots, the air still cool off the fields.',
-  'Midday light over the layout, drag to see the same ground at dusk and after dark.',
-  'Dusk settles on the community, streetlights on, the sky going amber.',
-  'Night over the layout, quiet lanes under a deep blue sky.'
-];
-function applyTime(t){
-  t = Math.max(0, Math.min(3, t));
-  slider.value = t;
-  if (t >= 1.5) {
-    /* dusk -> night: scrub the relight film itself (true relighting of the same scene) */
-    const u = (t - 1.5) / 1.5;
-    detailV.style.filter = 'none';
-    detailSeq.setProgress(.02 + .98 * u);
-  } else {
-    /* morning -> golden: hold the golden frame, brighten the grade */
-    const u = t / 1.5;
-    detailV.style.filter = `brightness(${(1.28 - .3 * u).toFixed(3)}) saturate(${(1.14 - .12 * u).toFixed(3)}) hue-rotate(${(-10 + 10 * u).toFixed(1)}deg)`;
-    detailSeq.setProgress(.02);
-  }
-  timeNote.textContent = TIME_NOTES[t < .75 ? 0 : t < 1.5 ? 1 : t < 2.25 ? 2 : 3];
-  bigTime.textContent = fmtTime(t);
-}
-slider.addEventListener('input', () => applyTime(parseFloat(slider.value)));
-
-/* all-layouts overlay: list + indicative schematic */
-const overlay = document.getElementById('planOverlay');
-const planList = document.getElementById('planList');
-PROJECTS.forEach((p, i) => {
-  const r = document.createElement('div');
-  r.className = 'prow';
-  r.dataset.i = i;
-  r.innerHTML = '<div><span class="chk"></span><span class="pn">' + NN(i) + ' · ' + p.name + '</span><span class="pa">' + p.area + ' · ' + p.appr + '</span></div><span class="pp">' + p.price + ' / sq yd</span>';
-  r.addEventListener('click', () => { closePlan(); openSheet(i); });
-  planList.appendChild(r);
-});
-(function drawSchematic(){
-  const svg = document.getElementById('planSvg');
-  const NS = 'http://www.w3.org/2000/svg';
-  const road = (x1,y1,x2,y2,w) => { const l = document.createElementNS(NS,'line'); l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2); l.setAttribute('stroke','#2c4a72'); l.setAttribute('stroke-width',w); l.setAttribute('stroke-linecap','round'); svg.appendChild(l); };
-  road(60,400,740,400,26); road(60,180,740,180,20); road(200,60,200,470,18); road(430,60,430,470,18); road(640,60,640,470,18);
-  PROJECTS.forEach((p, i) => {
-    const col = i % 3, row = Math.floor(i / 3);
-    const x = 90 + col * 230, y = 70 + row * 150;
-    const g = document.createElementNS(NS, 'g');
-    g.style.cursor = 'pointer';
-    g.dataset.i = i;
-    g.innerHTML = '<rect x="' + x + '" y="' + y + '" width="150" height="96" rx="4" fill="rgba(70,120,180,.14)" stroke="#7fa3cc" stroke-width="1.2"/>'
-      + '<text x="' + (x + 12) + '" y="' + (y + 26) + '" fill="#c8a45c" font-size="13" font-family="Cormorant Garamond,serif">' + NN(i) + '</text>'
-      + '<text x="' + (x + 12) + '" y="' + (y + 46) + '" fill="#ece7dd" font-size="10.5" font-family="Space Grotesk,sans-serif" letter-spacing="1">' + p.name.toUpperCase().slice(0, 20) + '</text>'
-      + '<text x="' + (x + 12) + '" y="' + (y + 64) + '" fill="#9db4cf" font-size="9" font-family="Space Grotesk,sans-serif">' + p.price + ' / SQ YD</text>';
-    g.addEventListener('click', () => { closePlan(); openSheet(i); });
-    svg.appendChild(g);
-  });
-})();
-/* row <-> schematic hover linking, like the reference's floor-plan overlay */
-(function linkHover(){
-  const rows = planList.querySelectorAll('.prow');
-  const groups = document.getElementById('planSvg').querySelectorAll('g');
-  const hi = (i, on) => { const rect = groups[i] && groups[i].querySelector('rect'); if (!rect) return;
-    rect.setAttribute('fill', on ? 'rgba(200,164,92,.3)' : 'rgba(70,120,180,.14)');
-    rect.setAttribute('stroke', on ? '#c8a45c' : '#7fa3cc'); };
-  rows.forEach(r => {
-    r.addEventListener('mouseenter', () => hi(+r.dataset.i, true));
-    r.addEventListener('mouseleave', () => hi(+r.dataset.i, false));
-  });
-  groups.forEach(g => {
-    g.addEventListener('mouseenter', () => hi(+g.dataset.i, true));
-    g.addEventListener('mouseleave', () => hi(+g.dataset.i, false));
-  });
-})();
-function openPlan(){ overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closePlan(){ overlay.classList.remove('open'); document.body.style.overflow = ''; }
-document.getElementById('planClose').addEventListener('click', closePlan);
-
-/* skip link + overlay back */
-document.getElementById('skipLink').addEventListener('click', () => document.getElementById('layouts').scrollIntoView({ behavior: 'smooth' }));
-document.getElementById('planBack').addEventListener('click', closePlan);
-
-/* layout sheet: the reference's home-detail page, adapted to a GNP layout */
-const sheet = document.getElementById('sheet');
-const sheetSvg = document.getElementById('sheetSvg');
-function drawSheet(i){
-  const NS = 'http://www.w3.org/2000/svg';
-  sheetSvg.innerHTML = '';
-  const el = (t, at, txt) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; sheetSvg.appendChild(e); return e; };
-  el('rect', { x: 8, y: 8, width: 744, height: 464, fill: 'none', stroke: '#182032', 'stroke-width': 1.4 });
-  el('line', { x1: 30, y1: 330, x2: 730, y2: 330, stroke: '#182032', 'stroke-width': 14 });
-  el('line', { x1: 250, y1: 40, x2: 250, y2: 452, stroke: '#182032', 'stroke-width': 10 });
-  el('line', { x1: 480, y1: 40, x2: 480, y2: 452, stroke: '#182032', 'stroke-width': 10 });
-  let n = 1;
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++){
-    if (c === 2 || c === 5) continue;
-    const x = 42 + c * 86, y = r === 0 ? 60 : 352;
-    el('rect', { x, y, width: 78, height: r === 0 ? 250 : 92, fill: 'rgba(90,124,168,.10)', stroke: '#182032', 'stroke-width': 1 });
-    el('text', { x: x + 8, y: y + 22, 'font-size': 11, fill: '#182032', 'font-family': 'Space Grotesk,sans-serif' }, String(n++).padStart(2, '0'));
-  }
-  el('text', { x: 380, y: 352, 'font-size': 9, fill: '#5a6478', 'text-anchor': 'middle', 'letter-spacing': 2 }, "30'-0\" WIDE ROAD");
-  el('circle', { cx: 706, cy: 36, r: 14, fill: 'none', stroke: '#182032', 'stroke-width': 1.2 });
-  el('line', { x1: 706, y1: 46, x2: 706, y2: 28, stroke: '#182032', 'stroke-width': 1.6 });
-  el('text', { x: 706, y: 24, 'font-size': 10, fill: '#182032', 'text-anchor': 'middle' }, 'N');
-  el('text', { x: 30, y: 456, 'font-size': 9, fill: '#5a6478', 'letter-spacing': 2 }, 'INDICATIVE PLOT PLAN · NOT TO SCALE · THE REGISTERED LAYOUT PLAN GOVERNS');
-}
-function openSheet(i){
-  pickLayout(i);
-  const p = PROJECTS[i];
-  document.getElementById('shName').textContent = p.name;
-  document.getElementById('shSpec').textContent = 'Plots · ' + p.area + ' · Layout ' + NN(i);
-  document.getElementById('shPrice').textContent = p.price;
-  document.getElementById('shAppr').textContent = p.appr;
-  document.getElementById('shLegend').textContent = 'Layout ' + NN(i) + ' · ' + p.price + ' / sq yd';
-  document.getElementById('shBack').textContent = '← Back to layout ' + NN(i);
-  document.getElementById('shRera').textContent = 'Approvals: ' + p.appr + '. Plot premiums per the current price schedule.';
-  document.getElementById('shNote').textContent = 'Every plot in ' + p.name + ' is walked with you before you decide, documents in hand.';
-  drawSheet(i);
-  doWipe(() => { sheet.classList.add('open'); document.body.style.overflow = 'hidden'; });
-  gsap.fromTo('#planCard', { rotate: -2.4, scale: .985 }, { rotate: -1.4, scale: 1.01, duration: 7, ease: 'sine.inOut', delay: .6 });
-}
-function closeSheet(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
-document.getElementById('shBack').addEventListener('click', () => doWipe(closeSheet));
-document.getElementById('shPlan').addEventListener('click', () => {
-  const svg = sheetSvg.outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
-  const blob = new Blob([svg], { type: 'image/svg+xml' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'gruha-nirman-layout-' + NN(current) + '.svg';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-});
-
-/* background music: royalty-free lounge, muted until the visitor opts in */
+// ===== Sound =====
 const bgm = document.getElementById('bgm'), soundBtn = document.getElementById('sound');
 soundBtn.addEventListener('click', () => {
-  if (bgm.paused) { bgm.volume = 0; bgm.play().then(() => gsap.to(bgm, { volume: .55, duration: 1.2 })).catch(() => {}); soundBtn.textContent = 'Sound · On'; }
+  if (bgm.paused) { bgm.volume = 0; bgm.play().then(() => gsap.to(bgm, { volume: .5, duration: 1.2 })).catch(() => {}); soundBtn.textContent = 'Sound · On'; }
   else { gsap.to(bgm, { volume: 0, duration: .6, onComplete: () => bgm.pause() }); soundBtn.textContent = 'Sound · Off'; }
 });
 
-// Auto-scroll: slow steady scroll; tap again or any wheel/touch/key stops it.
+// ===== Auto-scroll =====
 const asBtn = document.getElementById('autoscroll');
 const asPlay = document.getElementById('asPlay'), asPause = document.getElementById('asPause');
 let asOn = false, asId = 0, asPrevBehavior = '';
@@ -891,50 +294,6 @@ asBtn.addEventListener('click', (e) => {
 window.addEventListener('wheel', asStop, { passive: true });
 window.addEventListener('touchstart', (e) => { if (!asBtn.contains(e.target)) asStop(); }, { passive: true });
 window.addEventListener('keydown', asStop);
-
-/* every section is a pinned stage: scroll drives frames, camera and light */
-ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => {
-    const p = st.progress;
-    const idx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
-    if (idx !== current) pickLayout(idx);
-    pickerSeq.setProgress(p);
-    pickerSeq.c.style.filter = `brightness(${(1 - p * .35).toFixed(3)}) saturate(${(1 + p * .25).toFixed(3)})`;
-    const wide = window.innerWidth > 820;
-    document.querySelector('#layouts .panel').style.transform = (wide ? 'translateY(-50%) ' : '') + `rotateY(${((p - .5) * 5).toFixed(2)}deg)`;
-    markersEl.style.transform = `translateY(${((p - .5) * -26).toFixed(1)}px)`;
-  } });
-
-ScrollTrigger.create({ trigger: '#plots', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); } } });
-gsap.fromTo('#plots .panel', { rotateY: -14, x: -70, opacity: 0 }, { rotateY: 0, x: 0, opacity: 1, duration: .9, ease: 'power3.out',
-  scrollTrigger: { trigger: '#plots', start: 'top 55%', toggleActions: 'play none none reverse' } });
-
-gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, rotateX: 0, stagger: .1, ease: 'none',
-  scrollTrigger: { trigger: '#amenities', start: 'top top', end: 'bottom bottom', scrub: .4 } });
-
-ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => visitSeq.setProgress(st.progress) });
-gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
-  scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
-
-/* pinned stages dissolve into each other instead of hard-cutting */
-['#layouts', '#plots', '#location', '#amenities', '#visit'].forEach(id => {
-  gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
-});
-
-/* location list */
-const locList = document.getElementById('locList');
-PROJECTS.forEach((p, i) => {
-  const r = document.createElement('div');
-  r.className = 'locrow';
-  r.innerHTML = '<span class="no">' + NN(i) + '</span><div><div class="ln">' + p.name + '</div><div class="la">' + p.area + ' · ' + p.appr + '</div></div><div class="lp">' + p.price + ' / sq yd<small>+₹200 N · E · corner</small></div>';
-  r.addEventListener('click', () => openDetail(i));
-  locList.appendChild(r);
-});
-gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, rotateX: 0, stagger: .12, ease: 'none',
-  scrollTrigger: { trigger: '#location', start: 'top top', end: 'bottom bottom', scrub: .4 } });
 </script>
 </body>
 </html>

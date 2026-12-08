@@ -205,7 +205,7 @@ const CONFIG = {
   whatsappText: "Hi Velvet & Mane Studio, I'd like to book a chair.",
   frames: {
     hero:  { dir: 'frames-p/hero',  count: 48, prefix: 'f', ext: 'jpg' },
-    film:  { dir: 'frames-p/film',  count: 48, prefix: 'f', ext: 'jpg' }
+    film:  { dir: 'frames-p/hero',  count: 48, prefix: 'f', ext: 'jpg' } // reuses hero frames until its own clip is generated
   }
 };
 document.getElementById('waBook').href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(CONFIG.whatsappText);
